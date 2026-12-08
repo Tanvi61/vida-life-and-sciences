@@ -1,0 +1,108 @@
+RewriteEngine On
+
+ErrorDocument 404 /404.html
+
+# 1. Redirect HTTP to HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# 2. Redirect WWW to non-WWW (Main Version)
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^(.*)$ https://%1/$1 [L,R=301]
+
+# 3. Redirect index.html to root
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /index\.html\ HTTP/
+RewriteRule ^index\.html$ / [R=301,L]
+
+# 4. Redirect old contact URL to clean URL
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /contact\.html[?\ ] [NC]
+RewriteRule ^contact\.html$ /contact-us [R=301,L]
+
+# 5. Clean URLs Routing (Map non-.html requests internally to .html files)
+# Redirect trailing slash URLs to non-trailing slash version to keep relative assets correct
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)/$ /$1 [L,R=301]
+
+# Internally rewrite clean paths to their actual HTML files
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([^/]+)$ /$1.html [L]
+
+# Speed Optimization: Enable Gzip Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json image/svg+xml image/x-icon
+</IfModule>
+
+# Speed Optimization: Enable Browser Caching (Expires Headers)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 month"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/gif "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/avif "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType video/mp4 "access plus 1 year"
+  ExpiresByType font/woff "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+
+# 6. Redirect old about/contact URLs to new URLs
+Redirect 301 /CP/corporate-profile.html /about-corporate-profile.html
+# Old: /Certificates/certificates.html
+# New: /company-certificates.html
+Redirect 301 /Certificates/certificates.html /company-certificates.html
+Redirect 301 /BOD/BOD.html /board-of-directors.html
+Redirect 301 /Discipline/discipline.html /company-discipline.html
+
+# 7. Product URL migration redirects
+RewriteRule ^CSSD(%20|.)Furniture/furniture\.html$ /cssd-furniture-manufacturer [R=301,L,NC,NE]
+RewriteRule ^CSSD(%20|.)Furniture/dblSink\.html$ /double-sink-unit [R=301,L,NC,NE]
+RewriteRule ^CSSD(%20|.)Furniture/singleSink\.html$ /single-sink-unit [R=301,L,NC,NE]
+RewriteRule ^CSSD(%20|.)Furniture/air-waterGun\.html$ /cssd-air-water-gun [R=301,L,NC,NE]
+RewriteRule ^CSSD(%20|.)Furniture/receivingTable\.html$ /cssd-receiving-table [R=301,L,NC,NE]
+RewriteRule ^CSSD(%20|.)Furniture/storageRack\.html$ /cssd-storage-rack [R=301,L,NC,NE]
+RewriteRule ^CSSD(%20|.)Furniture/equipment\.html$ /cssd-equipment-cabinet [R=301,L,NC,NE]
+RewriteRule ^CSSD(%20|.)Furniture/packingTable\.html$ /cssd-packing-table [R=301,L,NC,NE]
+RewriteRule ^CSSD(%20|.)Furniture/linenTable\.html$ /cssd-linen-inspection-table [R=301,L,NC,NE]
+RewriteRule ^CSSD(%20|.)Furniture/passBox\.html$ /cssd-pass-box [R=301,L,NC,NE]
+RewriteRule ^CSSD(%20|.)Furniture/transportTrolley\.html$ /cssd-transport-trolley [R=301,L,NC,NE]
+RewriteRule ^CSSD(%20|.)Furniture/instrumentTrolley\.html$ /cssd-instrument-trolley [R=301,L,NC,NE]
+RewriteRule ^CSSD(%20|.)Furniture/packingTablePro\.html$ /cssd-packing-workstation [R=301,L,NC,NE]
+RewriteRule ^CSSD(%20|.)Furniture/perforatedTray\.html$ /cssd-perforated-tray [R=301,L,NC,NE]
+RewriteRule ^CSSD(%20|.)Furniture/sterilizingBox\.html$ /cssd-sterilization-box [R=301,L,NC,NE]
+RewriteRule ^CSSD(%20|.)Furniture/gridTray\.html$ /cssd-grid-tray [R=301,L,NC,NE]
+RewriteRule ^Sterilizer/Sterilizer\.html$ /steam-sterilizer-manufacturer.html [R=301,L,NC,NE]
+RewriteRule ^Sterilizer/slidingDoor\.html$ /sliding-door-steam-sterilizer.html [R=301,L,NC,NE]
+RewriteRule ^Sterilizer/manualDoor\.html$ /manual-door-steam-sterilizer.html [R=301,L,NC,NE]
+RewriteRule ^Sterilizer/steam\.html$ /hospital-steam-sterilizer.html [R=301,L,NC,NE]
+RewriteRule ^Sterilizer/ETO\.html$ /eto-sterilizer-manufacturer.html [R=301,L,NC,NE]
+RewriteRule ^Sterilizer/autoClave\.html$ /hospital-autoclave-manufacturer.html [R=301,L,NC,NE]
+RewriteRule ^CSSD(%20|.)Equipments/equipment\.html$ /cssd-equipment-manufacturer.html [R=301,L,NC,NE]
+RewriteRule ^CSSD(%20|.)Equipments/autoWasher\.html$ /automatic-washer-disinfector.html [R=301,L,NC,NE]
+RewriteRule ^CSSD(%20|.)Equipments/manualWasher\.html$ /manual-washer-disinfector.html [R=301,L,NC,NE]
+RewriteRule ^CSSD(%20|.)Equipments/instrumentWasher\.html$ /surgical-instrument-washer.html [R=301,L,NC,NE]
+RewriteRule ^CSSD(%20|.)Equipments/ultrasonicCleaner\.html$ /ultrasonic-cleaner-for-cssd.html [R=301,L,NC,NE]
+RewriteRule ^CSSD(%20|.)Equipments/dryingCabinet\.html$ /cssd-drying-cabinet.html [R=301,L,NC,NE]
+RewriteRule ^CSSD(%20|.)Equipments/catheterCabinet\.html$ /catheter-storage-cabinet.html [R=301,L,NC,NE]
+RewriteRule ^CSSD(%20|.)Equipments/heatSealer\.html$ /medical-heat-sealer.html [R=301,L,NC,NE]
+RewriteRule ^Automatic(%20|.)Bed/automatic\.html$ /automatic-bed-pan-washer.html [R=301,L,NC,NE]
+RewriteRule ^Manual(%20|.)Bed/manual\.html$ /manual-bed-pan-washer.html [R=301,L,NC,NE]
+RewriteRule ^Manual(%20|.)Bed/DUSink\.html$ /dirty-utility-sink.html [R=301,L,NC,NE]
+RewriteRule ^Hospital/hospital\.html$ /hospital-equipment-manufacturer.html [R=301,L,NC,NE]
+RewriteRule ^Hospital/endoscope\.html$ /endoscope-storage-cabinet.html [R=301,L,NC,NE]
+RewriteRule ^Hospital/instrumentCabinet\.html$ /stainless-steel-instrument-cabinet.html [R=301,L,NC,NE]
+RewriteRule ^Hospital/elbow\.html$ /elbow-operated-scrub-station.html [R=301,L,NC,NE]
+RewriteRule ^Hospital/sensor\.html$ /sensor-operated-scrub-station.html [R=301,L,NC,NE]
+RewriteRule ^Hospital/manualScrubStation\.html$ /manual-scrub-station.html [R=301,L,NC,NE]
+RewriteRule ^Hospital/drugTrolley\.html$ /hospital-drug-trolley.html [R=301,L,NC,NE]
+RewriteRule ^Hospital/swabHolder\.html$ /stainless-steel-swab-holder.html [R=301,L,NC,NE]
+RewriteRule ^Hospital/apronStand\.html$ /stainless-steel-apron-stand.html [R=301,L,NC,NE]
+RewriteRule ^Hospital/crashCart\.html$ /hospital-crash-cart.html [R=301,L,NC,NE]
