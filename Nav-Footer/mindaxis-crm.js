@@ -20,7 +20,7 @@
   // =========================================================================
   const MINDAXIS_CONFIG = Object.freeze({
     baseUrl: "https://api.mindaxissoftware.com/api",
-    companyCode: "CMP#139",
+    companyCode: "CMP#141",
     requestTimeoutMs: 15000,
     maxMessageLength: 2000,
     whatsappNumber: "919689491632",
