@@ -67,9 +67,21 @@
             font-weight: 600;
         }
 
+        .cssd-pune-page-heading {
+            max-width: 1200px;
+            margin: 28px auto 0;
+            padding: 0 20px;
+            text-align: center;
+            font-size: clamp(22px, 2.3vw, 30px);
+            font-weight: 800;
+            color: #1b2a6b;
+            line-height: 1.25;
+            box-sizing: border-box;
+        }
+
         .cssd-pune-container {
             max-width: 1200px;
-            margin: 34px auto 0;
+            margin: 20px auto 0;
             padding: 0 20px;
             display: flex;
             flex-direction: column;
@@ -125,7 +137,7 @@
 
         .cssd-pune-thumbs {
             display: grid;
-            grid-template-columns: repeat(6, minmax(0, 1fr));
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 8px;
         }
 
@@ -382,7 +394,7 @@
 
         @media (max-width: 900px) {
             .cssd-pune-hero {
-                margin-top: 86px;
+                margin-top: 102px;
                 padding: 36px 16px 30px;
             }
 
@@ -404,7 +416,7 @@
             }
 
             .cssd-pune-thumbs {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
+                grid-template-columns: repeat(4, minmax(0, 1fr));
             }
         }
     </style>
@@ -585,38 +597,27 @@
             </nav>
         </section>
 
+        
+        <h1 class="cssd-pune-page-heading">CSSD Furniture Manufacturer in Pune</h1>
+
         <div class="cssd-pune-container">
             <section class="cssd-pune-card">
                 <div class="cssd-pune-intro-grid">
                     <div class="cssd-pune-gallery">
                         <div class="cssd-pune-main-img-box">
-                            <img id="cssdMainPreview" src="public/Vida%20Double%20Sink%20with%20Platform.png"
-                                alt="CSSD Stainless Steel Furniture Manufacturer in Pune">
+                            <img id="cssdMainPreview" src="public/CSSD%20SS%20Furniture.png" alt="CSSD Stainless Steel Furniture">
                         </div>
-                        <div class="cssd-pune-thumbs" aria-label="CSSD Furniture Gallery">
-                            <button type="button" class="cssd-pune-thumb active"
-                                data-src="public/Vida%20Double%20Sink%20with%20Platform.png"
-                                aria-label="Double Sink Station">
-                                <img src="public/Vida%20Double%20Sink%20with%20Platform.png" alt="Double Sink Station">
+                        <div class="cssd-pune-thumbs" aria-label="Product Gallery">
+                            <button type="button" class="cssd-pune-thumb active" data-src="public/CSSD%20SS%20Furniture.png" aria-label="CSSD Stainless Steel Furniture">
+                                <img src="public/CSSD%20SS%20Furniture.png" alt="CSSD Stainless Steel Furniture">
                             </button>
-                            <button type="button" class="cssd-pune-thumb" data-src="public/documents/single%20sink.jpg"
-                                aria-label="Single Sink Station">
-                                <img src="public/documents/single%20sink.jpg" alt="Single Sink Station">
+                            <button type="button" class="cssd-pune-thumb" data-src="public/Vida%20Double%20Sink%20with%20Platform.png" aria-label="Double Sink Station with Platform">
+                                <img src="public/Vida%20Double%20Sink%20with%20Platform.png" alt="Double Sink Station with Platform">
                             </button>
-                            <button type="button" class="cssd-pune-thumb" data-src="public/tabel.png"
-                                aria-label="CSSD Work Table">
-                                <img src="public/tabel.png" alt="CSSD Work Table">
+                            <button type="button" class="cssd-pune-thumb" data-src="public/documents/packing%20table.jpg" aria-label="Control Packing Table">
+                                <img src="public/documents/packing%20table.jpg" alt="Control Packing Table">
                             </button>
-                            <button type="button" class="cssd-pune-thumb" data-src="public/jhaal.png"
-                                aria-label="Linen Inspection Table">
-                                <img src="public/jhaal.png" alt="Linen Inspection Table">
-                            </button>
-                            <button type="button" class="cssd-pune-thumb" data-src="public/documents/equip%20table.jpg"
-                                aria-label="Equipment Placement Table">
-                                <img src="public/documents/equip%20table.jpg" alt="Equipment Placement Table">
-                            </button>
-                            <button type="button" class="cssd-pune-thumb"
-                                data-src="public/documents/instrument%20trolley.webp" aria-label="Instrument Trolley">
+                            <button type="button" class="cssd-pune-thumb" data-src="public/documents/instrument%20trolley.webp" aria-label="Instrument Trolley">
                                 <img src="public/documents/instrument%20trolley.webp" alt="Instrument Trolley">
                             </button>
                         </div>
@@ -631,16 +632,7 @@
                         </div>
                     </div>
 
-                    <div class="cssd-pune-intro-copy">
-                        <h1>CSSD Furniture Manufacturer in Pune</h1>
-                        <ol class="cssd-pune-keywords">
-                            <li>1. CSSD stainless steel furniture</li>
-                            <li>2. Sterile processing furniture</li>
-                            <li>3. CSSD work tables / workstations</li>
-                            <li>4. Hospital sterilization room furniture</li>
-                            <li>5. Central sterile supply department furniture</li>
-                        </ol>
-                        <p>
+                    <div class="cssd-pune-intro-copy"><p>
                             Vida Life Sciences is a trusted CSSD furniture manufacturer and supplier in Pune. Since 2011
                             we've worked only in medical sterilization and CSSD solutions, serving hospitals, medical
                             colleges, and trust and government institutions. Our CSSD stainless steel furniture is built
@@ -792,6 +784,17 @@
                 </ul>
             </section>
 
+<section class="cssd-pune-card cssd-order-card">
+                <div>
+                    <h3>Order Now</h3>
+                    <p>Planning a CSSD in Pune? Send us your layout for a quote.</p>
+                    <p><strong>Phone / WhatsApp:</strong> <a href="tel:+919689491632" class="contact-text-link">+91 9689491632</a></p>
+                    <p><strong>Email:</strong> <a href="mailto:info@vidalife.com" class="contact-text-link">info@vidalife.com</a></p>
+                    <p><strong>Address:</strong> Bunglow No.4, 2nd Floor, Shriyash, Pune 411016</p>
+                </div>
+                <a href="https://vidalife.in/contact-us.html" class="cssd-quote-btn">Get a Quote</a>
+            </section>
+
             <section class="cssd-pune-card">
                 <h3 class="cssd-sec-heading">Frequently Asked Questions</h3>
                 <div class="faq-list">
@@ -816,17 +819,6 @@
                         <div class="faq-answer">Warranty terms are not published, so we confirm them at quotation. Vida lists AMC/CMC services and staff training, and our team can advise on upkeep of castors, drawers and locks. Ask for terms in writing.</div>
                     </details>
                 </div>
-            </section>
-
-            <section class="cssd-pune-card cssd-order-card">
-                <div>
-                    <h3>Order Now</h3>
-                    <p>Planning a CSSD in Pune? Send us your layout for a quote.</p>
-                    <p><strong>Phone / WhatsApp:</strong> <a href="tel:+919689491632" class="contact-text-link">+91 9689491632</a></p>
-                    <p><strong>Email:</strong> <a href="mailto:info@vidalife.com" class="contact-text-link">info@vidalife.com</a></p>
-                    <p><strong>Address:</strong> Bunglow No.4, 2nd Floor, Shriyash, Pune 411016</p>
-                </div>
-                <a href="https://vidalife.in/contact-us.html" class="cssd-quote-btn">Get a Quote</a>
             </section>
         </div>
     </main>
@@ -854,6 +846,7 @@
             </button>
             <div class="home-location-panel" id="homeLocationPanel" hidden>
                 <div class="home-location-card">
+                    <div class="home-location-heading"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>PUNE</span></div>
                     <ul class="home-location-links">
                         <li><a href="cssd-furniture-manufacturer-supplier-in-pune.html">CSSD Furniture</a></li>
                         <li><a href="cssd-equipment-manufacturer-supplier-in-pune.html">CSSD Equipment</a></li>
