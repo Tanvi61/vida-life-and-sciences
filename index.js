@@ -976,7 +976,8 @@ if (document.readyState === "loading") {
 (() => {
   const tabBtn = document.getElementById("homeLocationTab");
   const panel = document.getElementById("homeLocationPanel");
-  if (!tabBtn || !panel) return;
+  if (!tabBtn || !panel || tabBtn.dataset.locBound) return;
+  tabBtn.dataset.locBound = "true";
 
   tabBtn.addEventListener("click", () => {
     const isExpanded = tabBtn.getAttribute("aria-expanded") === "true";

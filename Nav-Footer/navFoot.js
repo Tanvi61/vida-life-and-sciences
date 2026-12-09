@@ -735,14 +735,21 @@ if (document.readyState === "loading") {
 }
 
 /* VLS-LOCATION-TAB-TOGGLE */
-(() => {
-  const tabBtn = document.getElementById("homeLocationTab");
-  const panel = document.getElementById("homeLocationPanel");
-  if (!tabBtn || !panel || tabBtn.dataset.locBound) return;
-  tabBtn.dataset.locBound = "true";
-  tabBtn.addEventListener("click", () => {
-    const isExpanded = tabBtn.getAttribute("aria-expanded") === "true";
-    tabBtn.setAttribute("aria-expanded", String(!isExpanded));
-    panel.hidden = isExpanded;
-  });
+(function initVlsLocationTab() {
+  function bind() {
+    const tabBtn = document.getElementById("homeLocationTab");
+    const panel = document.getElementById("homeLocationPanel");
+    if (!tabBtn || !panel || tabBtn.dataset.locBound) return;
+    tabBtn.dataset.locBound = "true";
+    tabBtn.addEventListener("click", () => {
+      const isExpanded = tabBtn.getAttribute("aria-expanded") === "true";
+      tabBtn.setAttribute("aria-expanded", String(!isExpanded));
+      panel.hidden = isExpanded;
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bind);
+  } else {
+    bind();
+  }
 })();

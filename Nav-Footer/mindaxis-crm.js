@@ -810,9 +810,22 @@
     trackInteraction: trackWebsiteInteraction,
   });
 
+  function initLocationTabToggle() {
+    var tabBtn = document.getElementById("homeLocationTab");
+    var panel = document.getElementById("homeLocationPanel");
+    if (!tabBtn || !panel || tabBtn.dataset.locBound) return;
+    tabBtn.dataset.locBound = "true";
+    tabBtn.addEventListener("click", function () {
+      var isExpanded = tabBtn.getAttribute("aria-expanded") === "true";
+      tabBtn.setAttribute("aria-expanded", String(!isExpanded));
+      panel.hidden = isExpanded;
+    });
+  }
+
   function boot() {
     initContactForm();
     initInteractionAndWhatsAppListeners();
+    initLocationTabToggle();
   }
 
   if (document.readyState === "loading") {
