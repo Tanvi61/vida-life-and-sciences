@@ -183,15 +183,17 @@ window.addEventListener("scroll", function () {
     const heroSlides = Array.from(heroSlider.querySelectorAll(".hero-slide"));
     let heroIndex = 0;
     let heroTimer;
+    let heroStoppedByClick = false;
 
     heroSlides.forEach((_, idx) => {
       const dot = document.createElement("button");
       dot.type = "button";
       dot.setAttribute("aria-label", `Go to hero slide ${idx + 1}`);
       if (idx === 0) dot.classList.add("active");
-      dot.addEventListener("click", () => {
+      dot.addEventListener("click", (e) => {
+        e.stopPropagation();
         goToHeroSlide(idx);
-        resetHeroTimer();
+        if (!heroStoppedByClick) resetHeroTimer();
       });
       heroDotsContainer.appendChild(dot);
     });
@@ -205,7 +207,9 @@ window.addEventListener("scroll", function () {
     }
 
     function startHeroTimer() {
-      heroTimer = setInterval(() => goToHeroSlide(heroIndex + 1), 5000);
+      clearInterval(heroTimer);
+      if (heroStoppedByClick) return;
+      heroTimer = setInterval(() => goToHeroSlide(heroIndex + 1), 9000);
     }
 
     function resetHeroTimer() {
@@ -214,23 +218,31 @@ window.addEventListener("scroll", function () {
     }
 
     if (heroPrev) {
-      heroPrev.addEventListener("click", () => {
+      heroPrev.addEventListener("click", (e) => {
+        e.stopPropagation();
         goToHeroSlide(heroIndex - 1);
-        resetHeroTimer();
+        if (!heroStoppedByClick) resetHeroTimer();
       });
     }
 
     if (heroNext) {
-      heroNext.addEventListener("click", () => {
+      heroNext.addEventListener("click", (e) => {
+        e.stopPropagation();
         goToHeroSlide(heroIndex + 1);
-        resetHeroTimer();
+        if (!heroStoppedByClick) resetHeroTimer();
       });
     }
 
     const heroSection = heroSlider.closest(".hero");
     if (heroSection) {
+      heroSection.addEventListener("click", () => {
+        heroStoppedByClick = true;
+        clearInterval(heroTimer);
+      });
       heroSection.addEventListener("mouseenter", () => clearInterval(heroTimer));
-      heroSection.addEventListener("mouseleave", startHeroTimer);
+      heroSection.addEventListener("mouseleave", () => {
+        if (!heroStoppedByClick) startHeroTimer();
+      });
     }
 
     startHeroTimer();
@@ -956,4 +968,19 @@ if (document.readyState === "loading") {
   slider.addEventListener("mouseleave", startAuto);
 
   startAuto();
+})();
+
+/* ===============================
+   HOME LOCATION TAB TOGGLE
+   =============================== */
+(() => {
+  const tabBtn = document.getElementById("homeLocationTab");
+  const panel = document.getElementById("homeLocationPanel");
+  if (!tabBtn || !panel) return;
+
+  tabBtn.addEventListener("click", () => {
+    const isExpanded = tabBtn.getAttribute("aria-expanded") === "true";
+    tabBtn.setAttribute("aria-expanded", String(!isExpanded));
+    panel.hidden = isExpanded;
+  });
 })();
