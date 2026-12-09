@@ -12,15 +12,22 @@ function toggleMenu() {
     toggle.setAttribute("aria-label", isOpen ? "Close product menu" : "Open product menu");
   }
 }
+window.toggleMenu = toggleMenu;
 
 {
   var navFoot_menuToggle = document.querySelector(".menu-toggle-nav");
   if (navFoot_menuToggle && !navFoot_menuToggle.dataset.navToggleBound) {
     navFoot_menuToggle.dataset.navToggleBound = "true";
+    navFoot_menuToggle.removeAttribute("onclick");
     navFoot_menuToggle.setAttribute("role", "button");
     navFoot_menuToggle.setAttribute("tabindex", "0");
     navFoot_menuToggle.setAttribute("aria-expanded", "false");
     navFoot_menuToggle.setAttribute("aria-label", "Open product menu");
+    navFoot_menuToggle.addEventListener("click", event => {
+      event.preventDefault();
+      event.stopPropagation();
+      toggleMenu();
+    });
     navFoot_menuToggle.addEventListener("keydown", event => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
@@ -726,3 +733,16 @@ if (document.readyState === "loading") {
 } else {
   initCategoryCardsReveal();
 }
+
+/* VLS-LOCATION-TAB-TOGGLE */
+(() => {
+  const tabBtn = document.getElementById("homeLocationTab");
+  const panel = document.getElementById("homeLocationPanel");
+  if (!tabBtn || !panel || tabBtn.dataset.locBound) return;
+  tabBtn.dataset.locBound = "true";
+  tabBtn.addEventListener("click", () => {
+    const isExpanded = tabBtn.getAttribute("aria-expanded") === "true";
+    tabBtn.setAttribute("aria-expanded", String(!isExpanded));
+    panel.hidden = isExpanded;
+  });
+})();
