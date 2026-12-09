@@ -1179,7 +1179,7 @@ body {
     margin-top: 108px;
     height: auto;
     min-height: 0;
-    aspect-ratio: 1024 / 488;
+    aspect-ratio: 16 / 9;
   }
 
   .hero-slide {
@@ -1192,7 +1192,7 @@ body {
     margin-top: 112px;
     height: auto !important;
     min-height: 0 !important;
-    aspect-ratio: 1024 / 488;
+    aspect-ratio: 16 / 9;
   }
 
   .hero-slide {
@@ -1638,7 +1638,7 @@ FOUNDATION SECTION
   .hero {
     height: auto !important;
     min-height: 0 !important;
-    aspect-ratio: 1024 / 488;
+    aspect-ratio: 16 / 9;
   }
 
   .hero-slide-img {
