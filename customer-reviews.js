@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
     general:
       '"Extremely satisfied with the CSSD and sterilization equipment from Vida Life Sciences! Their SS 304/316L build quality, automated PLC controls, and reliable after-sales engineering support are exceptional. Highly recommended!"',
     sterilizers:
-      '"Outstanding performance from Vida Life Sciences Hospital Steam Sterilizers and Autoclaves! Reliable cycle validation, precision safety interlocks, and seamless CSSD commissioning support by their team."',
+      '"Outstanding performance from Vida Life Sciences Horizontal Steam Sterilizers and Autoclaves! Reliable cycle validation, precision safety interlocks, and seamless CSSD commissioning support by their team."',
     washers:
       '"We installed Vida Life Sciences Automatic Washer Disinfectors and Ultrasonic Cleaners in our CSSD. Instrument cleaning efficiency, digital traceability, and service responsiveness have been top-notch!"',
     furniture:

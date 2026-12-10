@@ -783,13 +783,13 @@ document.addEventListener("DOMContentLoaded", () => {
             "cssd-grid-tray": { parent: { name: "CSSD Stainless Steel Furniture", url: "cssd-furniture-manufacturer/" }, current: "CSSD Grid Tray" },
 
             // Products -> Sterilizer
-            "Sterilizer.html": { parent: null, current: "Hospital Sterilizers" },
-            "steam-sterilizer-manufacturer.html": { parent: null, current: "Hospital Sterilizers" },
-            "slidingDoor.html": { parent: { name: "Hospital Sterilizers", url: "steam-sterilizer-manufacturer.html" }, current: "Automatic Steam Sterilizer (Sliding Door)" },
-            "manualDoor.html": { parent: { name: "Hospital Sterilizers", url: "steam-sterilizer-manufacturer.html" }, current: "Automatic Steam Sterilizer (Manual Door)" },
-            "steam.html": { parent: { name: "Hospital Sterilizers", url: "steam-sterilizer-manufacturer.html" }, current: "High-Speed Steam Sterilizer" },
-            "ETO.html": { parent: { name: "Hospital Sterilizers", url: "steam-sterilizer-manufacturer.html" }, current: "ETO Sterilizer" },
-            "autoClave.html": { parent: { name: "Hospital Sterilizers", url: "steam-sterilizer-manufacturer.html" }, current: "Autoclave Class B" },
+            "Sterilizer.html": { parent: null, current: "Horizontal Steam Sterilizer" },
+            "steam-sterilizer-manufacturer.html": { parent: null, current: "Horizontal Steam Sterilizer" },
+            "slidingDoor.html": { parent: { name: "Horizontal Steam Sterilizer", url: "steam-sterilizer-manufacturer.html" }, current: "Automatic Steam Sterilizer (Sliding Door)" },
+            "manualDoor.html": { parent: { name: "Horizontal Steam Sterilizer", url: "steam-sterilizer-manufacturer.html" }, current: "Automatic Steam Sterilizer (Manual Door)" },
+            "steam.html": { parent: { name: "Horizontal Steam Sterilizer", url: "steam-sterilizer-manufacturer.html" }, current: "High-Speed Steam Sterilizer" },
+            "ETO.html": { parent: { name: "Horizontal Steam Sterilizer", url: "steam-sterilizer-manufacturer.html" }, current: "ETO Sterilizer" },
+            "autoClave.html": { parent: { name: "Horizontal Steam Sterilizer", url: "steam-sterilizer-manufacturer.html" }, current: "Autoclave Class B" },
 
             // Products -> CSSD Equipment
             "equipment.html": { parent: null, current: "CSSD Equipment" }, 

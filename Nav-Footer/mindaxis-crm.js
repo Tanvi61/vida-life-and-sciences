@@ -404,7 +404,7 @@
   // 5. WHATSAPP ENQUIRY MODAL (/whatsapp-enquiries -> WhatsApp handoff)
   // =========================================================================
   const WHATSAPP_SERVICES = [
-    "Hospital Steam Sterilizers & Autoclaves",
+    "Horizontal Steam Sterilizers & Autoclaves",
     "CSSD Equipment (Washers, Dryers & Sealers)",
     "CSSD Stainless Steel Furniture",
     "Hospital Stainless Steel Furniture",
