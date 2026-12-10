@@ -209,7 +209,7 @@ window.addEventListener("scroll", function () {
     function startHeroTimer() {
       clearInterval(heroTimer);
       if (heroStoppedByClick) return;
-      heroTimer = setInterval(() => goToHeroSlide(heroIndex + 1), 9000);
+      heroTimer = setInterval(() => goToHeroSlide(heroIndex + 1), 4500);
     }
 
     function resetHeroTimer() {
@@ -236,12 +236,13 @@ window.addEventListener("scroll", function () {
     const heroSection = heroSlider.closest(".hero");
     if (heroSection) {
       heroSection.addEventListener("click", () => {
-        heroStoppedByClick = true;
-        clearInterval(heroTimer);
-      });
-      heroSection.addEventListener("mouseenter", () => clearInterval(heroTimer));
-      heroSection.addEventListener("mouseleave", () => {
-        if (!heroStoppedByClick) startHeroTimer();
+        if (!heroStoppedByClick) {
+          heroStoppedByClick = true;
+          clearInterval(heroTimer);
+        } else {
+          heroStoppedByClick = false;
+          startHeroTimer();
+        }
       });
     }
 

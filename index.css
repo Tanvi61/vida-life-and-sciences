@@ -1936,13 +1936,21 @@ SMALL MOBILE
   }
 
   .infra-media {
-    height: 320px;
+    height: auto;
     padding: 0;
     clip-path: none;
   }
 
+  .infra-media video {
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    object-fit: contain;
+    margin: 0 auto;
+  }
+
   .infra-right {
-    padding: 48px 6%;
+    padding: 40px 6%;
   }
 
   .infra-cards {
@@ -1957,8 +1965,12 @@ SMALL MOBILE
 
 @media (max-width: 600px) {
   .infra-media {
-    height: 240px;
+    height: auto;
     padding: 0;
+  }
+
+  .infra-media video {
+    max-height: 480px;
   }
 
   .infra-right {
