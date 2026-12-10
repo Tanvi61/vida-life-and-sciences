@@ -807,16 +807,16 @@ document.addEventListener("DOMContentLoaded", () => {
             "DUSink.html": { parent: { name: "Manual Bedpan Washer", url: "manual-bed-pan-washer.html" }, current: "DU Sink Station (Double Utility Sink Station)" },
 
             // Products -> Hospital Stainless Steel Furniture
-            "hospital.html": { parent: null, current: "Hospital Stainless Steel Furniture" },
-            "endoscope.html": { parent: { name: "Hospital Stainless Steel Furniture", url: "hospital-equipment-manufacturer.html" }, current: "Endoscope Storage Cabinet" },
-            "instrumentCabinet.html": { parent: { name: "Hospital Stainless Steel Furniture", url: "hospital-equipment-manufacturer.html" }, current: "SS Instrument Cabinet" },
-            "elbow.html": { parent: { name: "Hospital Stainless Steel Furniture", url: "hospital-equipment-manufacturer.html" }, current: "Scrub Station (Elbow Operated)" },
-            "sensor.html": { parent: { name: "Hospital Stainless Steel Furniture", url: "hospital-equipment-manufacturer.html" }, current: "Scrub Station (Sensor Operated)" },
-            "manualScrubStation.html": { parent: { name: "Hospital Stainless Steel Furniture", url: "hospital-equipment-manufacturer.html" }, current: "Scrub Station (Manual Operated)" },
-            "drugTrolley.html": { parent: { name: "Hospital Stainless Steel Furniture", url: "hospital-equipment-manufacturer.html" }, current: "Drug Trolley (Medicine Trolley)" },
-            "swabHolder.html": { parent: { name: "Hospital Stainless Steel Furniture", url: "hospital-equipment-manufacturer.html" }, current: "SS Swab Holder" },
-            "apronStand.html": { parent: { name: "Hospital Stainless Steel Furniture", url: "hospital-equipment-manufacturer.html" }, current: "Lead Apron Stand" },
-            "crashCart.html": { parent: { name: "Hospital Stainless Steel Furniture", url: "hospital-equipment-manufacturer.html" }, current: "SS Crash Cart" }
+            "hospital.html": { parent: null, current: "Hospital Furniture" },
+            "endoscope.html": { parent: { name: "Hospital Furniture", url: "hospital-equipment-manufacturer.html" }, current: "Endoscope Storage Cabinet" },
+            "instrumentCabinet.html": { parent: { name: "Hospital Furniture", url: "hospital-equipment-manufacturer.html" }, current: "SS Instrument Cabinet" },
+            "elbow.html": { parent: { name: "Hospital Furniture", url: "hospital-equipment-manufacturer.html" }, current: "Scrub Station (Elbow Operated)" },
+            "sensor.html": { parent: { name: "Hospital Furniture", url: "hospital-equipment-manufacturer.html" }, current: "Scrub Station (Sensor Operated)" },
+            "manualScrubStation.html": { parent: { name: "Hospital Furniture", url: "hospital-equipment-manufacturer.html" }, current: "Scrub Station (Manual Operated)" },
+            "drugTrolley.html": { parent: { name: "Hospital Furniture", url: "hospital-equipment-manufacturer.html" }, current: "Drug Trolley (Medicine Trolley)" },
+            "swabHolder.html": { parent: { name: "Hospital Furniture", url: "hospital-equipment-manufacturer.html" }, current: "SS Swab Holder" },
+            "apronStand.html": { parent: { name: "Hospital Furniture", url: "hospital-equipment-manufacturer.html" }, current: "Lead Apron Stand" },
+            "crashCart.html": { parent: { name: "Hospital Furniture", url: "hospital-equipment-manufacturer.html" }, current: "SS Crash Cart" }
         }
 
         const cleanPage = page.replace(/\.html?$/i, "");
